@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>國立臺中教育大學學生會</title>
+    <link rel="stylesheet" href="index.css?v=2">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="img/學生會會徽.png" alt="NTCU SA Logo" style="height: 48px; width: auto; object-fit: contain;">
+                <span class="logo-text">NTCU SA</span>
+            </a>
+            <button class="mobile-menu-btn" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">首頁</a></li>
+                <li><a href="#all-news">公告專區</a></li>
+                <li><a href="#calendar">活動日曆</a></li>
+                <li class="dropdown">
+                    <a href="#">服務與文件 <i class="fas fa-chevron-down" style="font-size: 12px;"></i></a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-menu-inner">
+                            <a href="#documents" class="dropdown-item">公開文件區</a>
+                            <a href="#poster" class="dropdown-item">海報張貼</a>
+                            <a href="#venue" class="dropdown-item">場地借用</a>
+                            <a href="#equipment" class="dropdown-item">器材借用</a>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="https://ntcusa000.github.io/Special-Merchant/" target="_blank">特約商家</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main SPA Container -->
+    <main id="spa-root">
+
+        <!-- 1. Home Section -->
+        <section id="page-home" class="page-section active">
+            <!-- Hero Section is now only visible on home page -->
+            <header class="hero">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <h1>國立臺中教育大學學生會</h1>
+                    <p>為學生發聲，為校園服務</p>
+                </div>
+            </header>
+
+            <div class="container" style="margin-bottom: 80px;">
+                <div class="dashboard-layout">
+                    <!-- Left Column: News & About -->
+                    <div style="display: flex; flex-direction: column; gap: 40px;">
+                        <!-- Latest News -->
+                        <div class="card" style="padding: 24px;">
+                            <div class="section-header"
+                                style="margin-bottom: 24px; border-bottom: 1px solid var(--divider); padding-bottom: 12px;">
+                                <h2 style="font-size: 20px;">最新公告</h2>
+                                <a href="#all-news" class="section-link">查看全部 &rarr;</a>
+                            </div>
+                            <div class="card-list" id="latest-news-container" style="gap: 12px;">
+                                <div id="news-loading-state"
+                                    style="text-align: center; color: var(--text-light); padding: 20px;">
+                                    <i class="fas fa-spinner fa-spin"></i> 載入公告中...
+                                </div>
+                            </div>
+                        </div>
+                        <!-- About Us -->
+                        <div>
+                            <div class="section-header">
+                                <h2>關於我們</h2>
+                            </div>
+                            <div class="card">
+                                <p style="font-size: 16px; color: var(--text-secondary); line-height: 1.8;">
+                                    國立臺中教育大學學生會致力於保障學生權益，推動校內外各項學生自治活動。我們期許能成為校方與學生之間的橋樑，讓中教大成為更美好的校園。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Calendar Preview -->
+                    <div>
+                        <div class="card" style="padding: 24px;">
+                            <div class="section-header"
+                                style="margin-bottom: 24px; border-bottom: 1px solid var(--divider); padding-bottom: 12px;">
+                                <h2 style="font-size: 20px;">活動日曆</h2>
+                                <a href="#calendar" class="section-link">查看全部 &rarr;</a>
+                            </div>
+                            <div style="height: 400px; width: 100%; overflow: hidden; border-radius: 8px;">
+                                <iframe
+                                    src="https://calendar.google.com/calendar/embed?height=400&wkst=1&bgcolor=%23ffffff&ctz=Asia%2FTaipei&mode=AGENDA&showTitle=0&showNav=0&showDate=0&showPrint=0&showTabs=0&showCalendars=0&showTz=0&src=ntcusa002%40gmail.com&color=%23001D4A"
+                                    style="border-width:0" width="100%" height="100%" frameborder="0" scrolling="no">
+                                </iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. All News Section -->
+        <section id="page-all-news" class="page-section">
+            <div class="container" style="margin-top: 48px; margin-bottom: 80px;">
+                <h1 style="font-size: 32px; color: var(--primary-color); margin-bottom: 40px;">全部公告</h1>
+                <div class="card-list" id="all-news-container">
+                    <div id="all-news-loading-state"
+                        style="text-align: center; color: var(--text-light); padding: 40px;">
+                        <i class="fas fa-spinner fa-spin fa-2x"></i>
+                        <p style="margin-top: 10px;">資料載入中...</p>
+                    </div>
+                </div>
+                <!-- Pagination Controls -->
+                <div class="pagination" id="pagination-controls" style="display: none; justify-content: center;">
+                    <span class="page-item disabled" id="prev-btn">&larr; 上一頁</span>
+                    <span id="page-numbers" style="display: flex; gap: 16px;">
+                        <!-- Page numbers injected via JS -->
+                    </span>
+                    <span class="page-item" id="next-btn">下一頁 &rarr;</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. News Detail Section -->
+        <section id="page-news-detail" class="page-section">
+            <div class="container" style="margin-top: 48px; margin-bottom: 80px;">
+                <a href="#all-news" class="back-btn"><i class="fas fa-arrow-left" style="margin-right: 8px;"></i>
+                    回上頁</a>
+                <div class="card" style="padding: 40px;">
+                    <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px;">
+                        <h1 id="news-title" style="font-size: 32px; color: var(--text-primary);">公告載入中...</h1>
+                        <p id="news-date" style="font-size: 14px; color: var(--text-light);">發布日期: </p>
+                    </div>
+                    <div style="height: 1px; background: var(--divider); width: 100%; margin-bottom: 24px;"></div>
+
+                    <div id="news-content"
+                        style="font-size: 16px; color: var(--text-secondary); line-height: 1.8; white-space: pre-wrap;">
+                        <div style="text-align: center; color: var(--text-light); padding: 40px;">
+                            <i class="fas fa-spinner fa-spin fa-2x"></i>
+                            <p style="margin-top: 10px;">資料載入中...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Calendar Full Section -->
+        <section id="page-calendar" class="page-section">
+            <div class="container" style="margin-top: 48px; margin-bottom: 80px;">
+                <h1 style="font-size: 32px; color: var(--primary-color); margin-bottom: 40px;">活動日曆</h1>
+                <div class="iframe-container">
+                    <iframe
+                        src="https://calendar.google.com/calendar/embed?height=800&wkst=1&bgcolor=%23ffffff&ctz=Asia%2FTaipei&src=ntcusa002%40gmail.com&color=%23001D4A"
+                        style="border-width:0" width="100%" height="100%" frameborder="0" scrolling="no"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Documents Section -->
+        <section id="page-documents" class="page-section">
+            <div class="container" style="margin-top: 48px; margin-bottom: 80px;">
+                <h1 style="font-size: 32px; color: var(--primary-color); margin-bottom: 40px;">公開文件區</h1>
+                <h2 id="folder-title" style="font-size: 24px; color: var(--text-primary); margin-bottom: 24px;">學生會檔案列表
+                </h2>
+                <div class="iframe-container" style="height: 600px;">
+                    <div id="drive-loading-state"
+                        style="text-align: center; color: var(--text-light); padding: 40px; display: none;">
+                        <i class="fas fa-spinner fa-spin fa-2x"></i>
+                        <p style="margin-top: 10px;">資料夾載入中...</p>
+                    </div>
+                    <div id="drive-iframe-container" style="width: 100%; height: 100%;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Poster Request Section -->
+        <section id="page-poster" class="page-section">
+            <div class="container" style="margin-top: 48px; margin-bottom: 80px;">
+                <h1 style="font-size: 32px; color: var(--primary-color); margin-bottom: 40px;">海報張貼申請</h1>
+                <div class="iframe-container" style="height: 1200px; padding: 20px;">
+                    <iframe
+                        src="https://docs.google.com/forms/d/e/1FAIpQLSdEUWlG8Qfr7HB2V7bR_xynvXL2f2IkKdwcUNM1j654AdVQZw/viewform?embedded=true"
+                        width="100%" height="100%" frameborder="0" marginheight="0" marginwidth="0">載入中…</iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Venue Borrowing Section -->
+        <section id="page-venue" class="page-section">
+            <div class="container" style="margin-top: 48px; margin-bottom: 80px;">
+                <div style="text-align: center; margin-bottom: 48px;">
+                    <h1 style="font-size: 32px; color: var(--primary-color); margin-bottom: 16px;">場地借用</h1>
+                    <p style="color: var(--text-secondary);">了解學生會場地借用流程與相關規定。</p>
+                </div>
+
+                <div class="venue-section">
+                    <div class="venue-flow">
+                        <div class="venue-flow-step">
+                            <div class="flow-icon icon-1"><i class="fas fa-search"></i></div>
+                            <div class="venue-flow-card">
+                                <h3>確認場地與時段</h3>
+                                <p>先確認欲借用的場地是否於所需時段開放，並查看是否已有其他單位預約使用。</p>
+                            </div>
+                        </div>
+                        <div class="venue-flow-step">
+                            <div class="flow-icon icon-2"><i class="fas fa-pen-to-square"></i></div>
+                            <div class="venue-flow-card">
+                                <h3>填寫借用申請表</h3>
+                                <p>至學生會辦公室索取場地借用申請表，填妥借用人資訊、借用日期、時段及用途。</p>
+                            </div>
+                        </div>
+                        <div class="venue-flow-step">
+                            <div class="flow-icon icon-3"><i class="fas fa-clipboard-check"></i></div>
+                            <div class="venue-flow-card">
+                                <h3>審核與回覆</h3>
+                                <p>學生會收到申請後將進行審核，確認場地可用性後通知申請結果。以及交接鑰匙、遙控器等器材。</p>
+                            </div>
+                        </div>
+                        <div class="venue-flow-step">
+                            <div class="flow-icon icon-4"><i class="fas fa-door-open"></i></div>
+                            <div class="venue-flow-card">
+                                <h3>場地使用</h3>
+                                <p>於核准時段前往使用場地，使用前請確認場地現況，如有異常請先回報。</p>
+                            </div>
+                        </div>
+                        <div class="venue-flow-step">
+                            <div class="flow-icon icon-5"><i class="fas fa-broom"></i></div>
+                            <div class="venue-flow-card">
+                                <h3>場地復原與歸還</h3>
+                                <p>使用完畢後將場地恢復原狀，確認門窗、電源、冷氣已關閉後，通知學生會完成歸還。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="venue-notice">
+                    <div class="notice-card">
+                        <h2><i class="fas fa-triangle-exclamation"></i> 注意事項</h2>
+                        <ul class="notice-list">
+                            <li>借用場地請遵守校園相關規範，不得從事違規活動。</li>
+                            <li>使用完畢後須將場地恢復原狀，桌椅歸位、垃圾清理完畢。</li>
+                            <li>若需延長使用時間，請提前聯繫學生會協調。</li>
+                            <li>場地如有設備損壞，需依規定照價賠償。</li>
+                            <li>未經核准不得擅自使用場地，違者將取消後續借用資格。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Equipment Borrowing Section -->
+        <section id="page-equipment" class="page-section">
+            <div class="container" style="margin-top: 48px; margin-bottom: 80px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+                    <h1 style="font-size: 32px; color: var(--primary-color);">器材借用清單</h1>
+                    <a href="#documents"
+                        style="background: var(--accent-color); color: var(--primary-color); padding: 12px 24px; border-radius: 8px; font-weight: bold; font-size: 16px;">
+                        下載借用表單 <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+                    </a>
+                </div>
+                <div id="equipment-container" style="display: flex; flex-direction: column; gap: 48px;">
+                    <div id="equipment-list"
+                        style="display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 1.5rem;">
+                        <div id="equipment-loading-state"
+                            style="text-align: center; color: var(--text-light); padding: 40px; grid-column: 1 / -1;">
+                            <i class="fas fa-spinner fa-spin fa-2x"></i>
+                            <p style="margin-top: 10px;">資料載入中...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-info">
+                <p>&copy; 2025 國立臺中教育大學學生會. 版權所有.</p>
+            </div>
+            <div class="footer-contact">
+                <a href="https://www.instagram.com/ntcu_sa/" target="_blank" class="social-link"><i
+                        class="fab fa-instagram"></i> IG</a>
+                <a href="https://www.facebook.com/ntcusa" target="_blank" class="social-link"><i
+                        class="fab fa-facebook-f"></i> FB</a>
+                <a href="mailto:ntcusa000@gmail.com" class="social-link"><i class="fas fa-envelope"></i> Mail</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/news.js"></script>
+    <script src="js/documents.js"></script>
+    <script src="js/equipment.js"></script>
+</body>
+
+</html>
